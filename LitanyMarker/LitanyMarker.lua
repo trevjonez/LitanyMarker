@@ -3,7 +3,8 @@
 -- the outlined button is the one NOT to press next.
 
 -- shortcut: English names, guessed from the talent text ("a healing spell"); prune or add
--- by watching the mana refund in game. Ranks share a name, so all ranks count as one spell.
+-- by watching the mana refund in game. Ranks share a name, so all ranks count as one spell
+-- (verified in game 2026-12-09: no refund going from a low rank to the max rank).
 local HEALS = {
     ["Lesser Heal"] = true, ["Heal"] = true, ["Greater Heal"] = true,
     ["Flash Heal"] = true, ["Renew"] = true, ["Prayer of Healing"] = true,
