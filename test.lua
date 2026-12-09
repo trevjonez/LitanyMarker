@@ -25,6 +25,18 @@ for i = 1, 3 do
     function b:GetAttribute() return self.slot end
     _G["EABButton" .. i] = b
 end
+names[50] = "Litany of Light"
+local rank = 0
+C_SpecializationInfo = { GetActiveSpecGroup = function() return 1 end,
+                         GetCombatConfigIDForSpecGroup = function() return 7 end }
+C_ClassTalents = {}
+C_Traits = {
+    GetConfigInfo = function() return { treeIDs = { 1 } } end,
+    GetTreeNodes = function() return { 10, 11 } end,
+    GetNodeInfo = function(_, node) return { activeRank = node == 11 and rank or 1, activeEntry = { entryID = node } } end,
+    GetEntryInfo = function(_, e) return { definitionID = e } end,
+    GetDefinitionInfo = function(d) return { spellID = d == 11 and 50 or 3 } end,
+}
 dofile("tools/wowf-litany/LitanyMarker/LitanyMarker.lua")
 
 local function lit()
@@ -34,10 +46,16 @@ local function lit()
 end
 local function cast(id) handler(nil, "UNIT_SPELLCAST_SUCCEEDED", "player", "guid", id) end
 
+handler(nil, "PLAYER_ENTERING_WORLD")
+cast(1);                 assert(lit() == "...", lit())  -- no Litany (e.g. Shadow): nothing marked
+rank = 1; handler(nil, "TRAIT_CONFIG_UPDATED", 7)
+                         assert(lit() == "x..", lit())  -- learning it shows the Heal already cast
 cast(1);                 assert(lit() == "x..", lit())  -- Heal marks button 1
 cast(3);                 assert(lit() == "x..", lit())  -- a shield is not a heal: mark stays
 cast({ secret = true }); assert(lit() == "x..", lit())  -- secret spell id: ignored
 cast(2);                 assert(lit() == ".x.", lit())  -- Flash Heal, found through a macro
 handler(nil, "ACTIONBAR_SLOT_CHANGED")
                          assert(lit() == ".x.", lit())  -- bar changes keep the mark
+rank = 0; handler(nil, "ACTIVE_TALENT_GROUP_CHANGED", 2, 1)
+                         assert(lit() == "...", lit())  -- swap to a spec without it: marks cleared
 print("ok")
