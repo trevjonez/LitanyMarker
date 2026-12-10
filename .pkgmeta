@@ -1,5 +1,9 @@
 package-as: LitanyMarker
 
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
 ignore:
   - README.md
   - test.lua
