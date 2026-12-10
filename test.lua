@@ -1,4 +1,4 @@
--- Stubbed WoW API self-check: lua5.1 tools/wowf-litany/test.lua
+-- Stubbed WoW API self-check, run from the repo root: lua5.1 test.lua
 local handler
 local outlineOf = {}   -- [button] = outline frame created on it
 local function newFrame()
@@ -37,7 +37,7 @@ C_Traits = {
     GetEntryInfo = function(_, e) return { definitionID = e } end,
     GetDefinitionInfo = function(d) return { spellID = d == 11 and 50 or 3 } end,
 }
-dofile("tools/wowf-litany/LitanyMarker/LitanyMarker.lua")
+dofile("LitanyMarker/LitanyMarker.lua")
 
 local function lit()
     local s = ""
