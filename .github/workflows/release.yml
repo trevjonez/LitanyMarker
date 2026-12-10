@@ -22,3 +22,5 @@ jobs:
       - uses: BigWigsMods/packager@v2
         env:
           GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+          # CurseForge upload token; unused until the .toc has an X-Curse-Project-ID
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
