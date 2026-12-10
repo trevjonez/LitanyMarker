@@ -1,5 +1,7 @@
 # LitanyMarker
 
+<img src="media/litanymarker-thumb.png" width="128" alt="LitanyMarker icon">
+
 A World of Warcraft: Forever addon for Holy priests. Litany of Light refunds part of a heal's mana
 when it differs from the heal before it. LitanyMarker draws a gold outline on every action button
 holding the heal you cast last, so the outlined button is the one not to press next.
