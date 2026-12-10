@@ -6,6 +6,8 @@ A World of Warcraft: Forever addon for Holy priests. Litany of Light refunds par
 when it differs from the heal before it. LitanyMarker draws a gold outline on every action button
 holding the heal you cast last, so the outlined button is the one not to press next.
 
+![LitanyMarker on the stock main bar: the outline moves to each heal as it finishes casting](media/litany-main-row.gif)
+
 - Works on EllesmereUI's action bars and on the stock Blizzard bars, including mouseover macros.
   Bartender and Dominos aren't supported.
 - Marks nothing unless the active spec has Litany of Light, so Shadow stays clean.
