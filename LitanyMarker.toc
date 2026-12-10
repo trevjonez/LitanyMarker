@@ -3,5 +3,6 @@
 ## Notes: Outlines the action button(s) of your last heal, for Litany of Light (mana back when the next heal is a different spell).
 ## Author: trevorjones141@gmail.com
 ## Version: @project-version@
+## X-Curse-Project-ID: 1864547
 
 LitanyMarker.lua

@@ -1,5 +1,9 @@
 # LitanyMarker
 
+## v0.1.1
+
+- First release on CurseForge. No code changes.
+
 ## v0.1.0
 
 First release, for WoW: Forever.
