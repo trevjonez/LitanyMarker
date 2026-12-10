@@ -19,6 +19,10 @@ from a clone instead.
 
 `lua5.1 test.lua` runs a self-check against a stubbed WoW API.
 
+## License
+
+GPL-3.0-or-later. See [LICENSE](LICENSE).
+
 ## Status
 
 Tested in game on EllesmereUI bars. The stock bars are supported in code but not yet tested in
