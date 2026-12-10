@@ -1,0 +1,5 @@
+package-as: LitanyMarker
+
+ignore:
+  - README.md
+  - test.lua

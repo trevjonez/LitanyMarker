@@ -37,7 +37,7 @@ C_Traits = {
     GetEntryInfo = function(_, e) return { definitionID = e } end,
     GetDefinitionInfo = function(d) return { spellID = d == 11 and 50 or 3 } end,
 }
-dofile("LitanyMarker/LitanyMarker.lua")
+dofile("LitanyMarker.lua")
 
 local function lit()
     local s = ""

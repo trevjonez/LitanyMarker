@@ -12,8 +12,14 @@ holding the heal you cast last, so the outlined button is the one not to press n
 
 ## Install
 
-Put the `LitanyMarker` folder in `_forever_/Interface/AddOns/`. For development, symlink it there
-from a clone instead.
+With WoWForge: `wowforge-cli install gh:trevjonez/LitanyMarker --flavor forever`. By hand: unzip
+the release zip into `_forever_/Interface/AddOns/`. For development, symlink the clone itself
+there as `LitanyMarker`.
+
+## Releasing
+
+Push a `v*` tag. The workflow runs BigWigs' packager, which attaches `LitanyMarker-<tag>.zip`
+and `release.json` to a GitHub release.
 
 ## Test
 
