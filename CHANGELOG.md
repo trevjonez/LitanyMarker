@@ -1,5 +1,10 @@
 # LitanyMarker
 
+## Unreleased
+
+- Fix: macros that cast a spell (such as `/cast [@mouseover,help][] Renew`) were never outlined. The game
+  reports their spell ID directly, and it was being looked up as a macro number.
+
 ## v0.1.1
 
 - First release on CurseForge. No code changes.

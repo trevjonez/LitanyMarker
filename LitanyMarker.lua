@@ -29,8 +29,10 @@ local function buttonSpellName(btn)
     local slot = btn:GetAttribute("action")
     if not plain(slot) then slot = btn.action end -- Blizzard buttons may only carry .action
     if not plain(slot) then return end
-    local kind, id = GetActionInfo(slot)
-    if kind == "macro" then id = GetMacroSpell(id) elseif kind ~= "spell" then return end
+    local kind, id, sub = GetActionInfo(slot)
+    -- A macro that resolves to a spell already reports that spell's ID (subtype "spell", seen on
+    -- Forever 1.60.1); only other macros report the macro index.
+    if kind == "macro" and sub ~= "spell" then id = GetMacroSpell(id) elseif kind ~= "spell" and kind ~= "macro" then return end
     if not plain(id) then return end
     local name = C_Spell.GetSpellName(id)
     if plain(name) then return name end
