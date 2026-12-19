@@ -14,6 +14,20 @@ holding the heal you cast last, so the outlined button is the one not to press n
 - All ranks of a heal count as one spell, as Litany itself treats them (checked in game).
 - `/litany` prints whether the talent was found and which heal it is tracking.
 
+## Mouseover heal macros
+
+These are the macros it was tested with. Hover a party or raid frame and press the key to heal that
+player without changing target; with nothing friendly under the mouse it heals your target, then
+you. Make one per heal, swapping the spell name:
+
+```
+#showtooltip Flash Heal
+/cast [@mouseover,help,nodead][help,nodead][@player] Flash Heal
+```
+
+Used for Renew, Lesser Heal, Heal, Flash Heal, Greater Heal, Prayer of Mending and Power Word:
+Shield. A macro that resolves to a spell is outlined like the spell itself (fixed in v0.1.2).
+
 ## Install
 
 With WoWForge: `wowforge-cli install gh:trevjonez/LitanyMarker --flavor forever`. By hand: unzip
